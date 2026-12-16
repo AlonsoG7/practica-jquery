@@ -1,4 +1,3 @@
-/* ===== Tema (se recalcula desde JS al cambiar el color) ===== */
 :root {
   --h: 212;
   --s: 65%;
@@ -41,7 +40,6 @@ button:focus-visible, .boton:focus-visible, input:focus-visible { outline: 3px s
 .primario { background: var(--acento); border-color: var(--acento); color: hsl(var(--h) 40% 8%); font-weight: 600; }
 .peligro:hover { border-color: #e5534b; }
 
-/* ===== Cabecera ===== */
 .cabecera {
   display: flex;
   align-items: center;
@@ -80,7 +78,6 @@ main { max-width: 1100px; margin: 0 auto; padding: 2rem; }
 }
 .panel h2 { margin-top: 0; }
 
-/* ===== Página de inicio ===== */
 .portada { text-align: center; padding: 3rem 1rem 1rem; }
 .portada h1 { font-size: 2.6rem; margin: 0 0 0.5rem; }
 .portada p { color: var(--suave); }
@@ -105,7 +102,6 @@ main { max-width: 1100px; margin: 0 auto; padding: 2rem; }
 .menu h2 { margin: 0.6rem 0 0.3rem; font-size: 1.2rem; }
 .menu p { margin: 0; color: var(--suave); font-size: 0.9rem; }
 
-/* ===== Gestión de elementos ===== */
 .formulario { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
 .selector-color { display: flex; align-items: center; gap: 0.6rem; margin-right: auto; }
 input[type="color"] {
@@ -145,7 +141,6 @@ input[type="color"] {
 .card-acciones button { flex: 1; padding: 0.45rem; font-size: 0.9rem; }
 .vacio { color: var(--suave); text-align: center; padding: 2rem; display: none; }
 
-/* ===== Human Benchmark ===== */
 .zona {
   min-height: 60vh;
   display: flex;

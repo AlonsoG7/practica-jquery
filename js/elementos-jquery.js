@@ -1,4 +1,3 @@
-// ===== Paisajes de colores (versión jQuery) =====
 const PAISAJES = [
   { nombre: "Montaña", src: "img/montana.svg" },
   { nombre: "Volcán", src: "img/volcan.svg" },
@@ -12,7 +11,6 @@ const PAISAJES = [
 const INICIAL = [0, 1, 2, 3, 4];
 const COLOR_INICIAL = "#3b82c4";
 
-// Convierte "#rrggbb" a matiz y saturación
 function hexAHsl(hex) {
   const r = parseInt(hex.substr(1, 2), 16) / 255;
   const g = parseInt(hex.substr(3, 2), 16) / 255;
@@ -31,14 +29,12 @@ function hexAHsl(hex) {
   return { h: h, s: Math.round(s * 100) };
 }
 
-// Extra: toda la página toma tonos del color elegido
 function aplicarTema(hex) {
   const hsl = hexAHsl(hex);
   const s = Math.max(10, Math.min(hsl.s, 75));
   $(document.documentElement).css({ "--h": hsl.h, "--s": s + "%" });
 }
 
-// Número al azar, distinto de "excepto"
 function azar(excepto) {
   let i;
   do {
@@ -80,7 +76,6 @@ function resetear() {
 }
 
 $(function () {
-  // Formulario
   $("#btnColor").on("click", function () {
     const color = $("#color").val();
     $(".card-img").css("background-color", color);
@@ -93,7 +88,6 @@ $(function () {
 
   $("#btnReset").on("click", resetear);
 
-  // Botones de cada elemento (delegación de eventos)
   $("#lista").on("click", ".btn-cambiar", function () {
     const $card = $(this).closest(".card");
     const i = azar(Number($card.attr("data-i")));

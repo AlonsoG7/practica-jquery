@@ -1,4 +1,3 @@
-// ===== Paisajes de colores (versión JavaScript puro) =====
 const PAISAJES = [
   { nombre: "Montaña", src: "img/montana.svg" },
   { nombre: "Volcán", src: "img/volcan.svg" },
@@ -15,7 +14,6 @@ const COLOR_INICIAL = "#3b82c4";
 const lista = document.getElementById("lista");
 const inputColor = document.getElementById("color");
 
-// Convierte "#rrggbb" a matiz y saturación
 function hexAHsl(hex) {
   const r = parseInt(hex.substr(1, 2), 16) / 255;
   const g = parseInt(hex.substr(3, 2), 16) / 255;
@@ -34,7 +32,6 @@ function hexAHsl(hex) {
   return { h: h, s: Math.round(s * 100) };
 }
 
-// Extra: toda la página toma tonos del color elegido
 function aplicarTema(hex) {
   const hsl = hexAHsl(hex);
   const s = Math.max(10, Math.min(hsl.s, 75));
@@ -56,7 +53,6 @@ function actualizarContador() {
   document.getElementById("vacio").style.display = total === 0 ? "block" : "none";
 }
 
-// Equivalentes a fadeIn / fadeOut de jQuery
 function fadeIn(el, ms) {
   el.style.opacity = 0;
   el.style.transition = "opacity " + ms + "ms";
@@ -117,7 +113,6 @@ function resetear() {
   INICIAL.forEach(function (i) { anadir(i, COLOR_INICIAL); });
 }
 
-// Formulario
 document.getElementById("btnColor").addEventListener("click", function () {
   const color = inputColor.value;
   document.querySelectorAll(".card-img").forEach(function (f) {
@@ -132,7 +127,6 @@ document.getElementById("btnAnadir").addEventListener("click", function () {
 
 document.getElementById("btnReset").addEventListener("click", resetear);
 
-// Botones de cada elemento (delegación de eventos)
 lista.addEventListener("click", function (e) {
   const card = e.target.closest(".card");
   if (!card) return;

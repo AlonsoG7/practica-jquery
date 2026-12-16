@@ -1,5 +1,3 @@
-// ===== Human Benchmark (versión jQuery) =====
-// Estados: inicial -> espera -> rojo -> final (y fallo si pulsas antes)
 $(function () {
   let estado = "inicial";
   let inicio = 0;
@@ -17,7 +15,7 @@ $(function () {
   function esperar() {
     estado = "espera";
     pintar("espera", "…", "Espera al rojo", "Pulsa cuando la pantalla se ponga roja.");
-    const ms = 1500 + Math.random() * 3500; // entre 1,5 y 5 segundos
+    const ms = 1500 + Math.random() * 3500;
     temporizador = setTimeout(function () {
       estado = "rojo";
       pintar("rojo", "⚡", "¡PULSA!", "");

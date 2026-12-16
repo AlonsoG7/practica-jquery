@@ -1,5 +1,3 @@
-// ===== Human Benchmark (versión JavaScript puro) =====
-// Estados: inicial -> espera -> rojo -> final (y fallo si pulsas antes)
 const zona = document.getElementById("zona");
 const icono = document.getElementById("icono");
 const titulo = document.getElementById("titulo");
@@ -22,7 +20,7 @@ function pintar(clase, ic, tit, txt) {
 function esperar() {
   estado = "espera";
   pintar("espera", "…", "Espera al rojo", "Pulsa cuando la pantalla se ponga roja.");
-  const ms = 1500 + Math.random() * 3500; // entre 1,5 y 5 segundos
+  const ms = 1500 + Math.random() * 3500;
   temporizador = setTimeout(function () {
     estado = "rojo";
     pintar("rojo", "⚡", "¡PULSA!", "");
