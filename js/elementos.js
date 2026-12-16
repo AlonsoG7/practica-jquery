@@ -1,153 +1,131 @@
-const PAISAJES = [
-  { nombre: "Montaña", src: "img/montana.svg" },
-  { nombre: "Volcán", src: "img/volcan.svg" },
-  { nombre: "Isla", src: "img/isla.svg" },
-  { nombre: "Monte Fuji", src: "img/fuji.svg" },
-  { nombre: "Bosque", src: "img/bosque.svg" },
-  { nombre: "Mar", src: "img/mar.svg" },
-  { nombre: "Desierto", src: "img/desierto.svg" },
-  { nombre: "Camping", src: "img/camping.svg" }
+var paisajes = [
+  ["Montaña", "img/montana.svg"],
+  ["Volcán", "img/volcan.svg"],
+  ["Isla", "img/isla.svg"],
+  ["Monte Fuji", "img/fuji.svg"],
+  ["Bosque", "img/bosque.svg"],
+  ["Mar", "img/mar.svg"],
+  ["Desierto", "img/desierto.svg"],
+  ["Camping", "img/camping.svg"]
 ];
-const INICIAL = [0, 1, 2, 3, 4];
-const COLOR_INICIAL = "#3b82c4";
+var colorInicial = "#3b82c4";
+var lista = document.getElementById("lista");
+var inputColor = document.getElementById("color");
 
-const lista = document.getElementById("lista");
-const inputColor = document.getElementById("color");
-
-function hexAHsl(hex) {
-  const r = parseInt(hex.substr(1, 2), 16) / 255;
-  const g = parseInt(hex.substr(3, 2), 16) / 255;
-  const b = parseInt(hex.substr(5, 2), 16) / 255;
-  const max = Math.max(r, g, b), min = Math.min(r, g, b), d = max - min;
-  let h = 0;
-  if (d) {
-    if (max === r) h = ((g - b) / d) % 6;
-    else if (max === g) h = (b - r) / d + 2;
-    else h = (r - g) / d + 4;
-    h = Math.round(h * 60);
-    if (h < 0) h += 360;
+function numAleatorio(actual) {
+  var n = Math.floor(Math.random() * paisajes.length);
+  while (n == actual) {
+    n = Math.floor(Math.random() * paisajes.length);
   }
-  const l = (max + min) / 2;
-  const s = d ? d / (1 - Math.abs(2 * l - 1)) : 0;
-  return { h: h, s: Math.round(s * 100) };
+  return n;
 }
 
-function aplicarTema(hex) {
-  const hsl = hexAHsl(hex);
-  const s = Math.max(10, Math.min(hsl.s, 75));
-  document.documentElement.style.setProperty("--h", hsl.h);
+function cambiarTema(color) {
+  var r = parseInt(color.substring(1, 3), 16) / 255;
+  var g = parseInt(color.substring(3, 5), 16) / 255;
+  var b = parseInt(color.substring(5, 7), 16) / 255;
+  var max = Math.max(r, g, b);
+  var min = Math.min(r, g, b);
+  var h = 0;
+  var s = 0;
+  if (max != min) {
+    var d = max - min;
+    var l = (max + min) / 2;
+    s = d / (1 - Math.abs(2 * l - 1));
+    if (max == r) h = ((g - b) / d) % 6;
+    else if (max == g) h = (b - r) / d + 2;
+    else h = (r - g) / d + 4;
+    h = Math.round(h * 60);
+    if (h < 0) h = h + 360;
+  }
+  s = Math.round(s * 100);
+  if (s < 10) s = 10;
+  if (s > 75) s = 75;
+  document.documentElement.style.setProperty("--h", h);
   document.documentElement.style.setProperty("--s", s + "%");
 }
 
-function azar(excepto) {
-  let i;
-  do {
-    i = Math.floor(Math.random() * PAISAJES.length);
-  } while (i === excepto);
-  return i;
-}
-
-function actualizarContador() {
-  const total = lista.querySelectorAll(".card").length;
+function contar() {
+  var total = document.querySelectorAll(".card").length;
   document.getElementById("contador").textContent = total;
-  document.getElementById("vacio").style.display = total === 0 ? "block" : "none";
+  if (total == 0) {
+    document.getElementById("vacio").style.display = "block";
+  } else {
+    document.getElementById("vacio").style.display = "none";
+  }
 }
 
-function fadeIn(el, ms) {
+function aparecer(el) {
   el.style.opacity = 0;
-  el.style.transition = "opacity " + ms + "ms";
-  requestAnimationFrame(function () {
-    requestAnimationFrame(function () { el.style.opacity = 1; });
-  });
-}
-function fadeOut(el, ms, fin) {
-  el.style.transition = "opacity " + ms + "ms";
-  el.style.opacity = 0;
-  setTimeout(fin, ms);
+  el.style.transition = "opacity 0.3s";
+  setTimeout(function () {
+    el.style.opacity = 1;
+  }, 20);
 }
 
-function crearElemento(i, color) {
-  const paisaje = PAISAJES[i];
-  const card = document.createElement("article");
+function nuevoElemento(n, color) {
+  var card = document.createElement("article");
   card.className = "card";
-  card.dataset.i = i;
-
-  const fig = document.createElement("div");
-  fig.className = "card-img";
-  fig.style.backgroundColor = color;
-  const img = document.createElement("img");
-  img.src = paisaje.src;
-  img.alt = paisaje.nombre;
-  fig.appendChild(img);
-
-  const nombre = document.createElement("h3");
-  nombre.textContent = paisaje.nombre;
-
-  const acciones = document.createElement("div");
-  acciones.className = "card-acciones";
-  const cambiar = document.createElement("button");
-  cambiar.type = "button";
-  cambiar.className = "btn-cambiar";
-  cambiar.textContent = "Cambiar";
-  const borrar = document.createElement("button");
-  borrar.type = "button";
-  borrar.className = "btn-borrar peligro";
-  borrar.textContent = "Borrar";
-  acciones.append(cambiar, borrar);
-
-  card.append(fig, nombre, acciones);
-  return card;
-}
-
-function anadir(i, color) {
-  const card = crearElemento(i, color);
+  card.dataset.n = n;
+  card.innerHTML =
+    '<div class="card-img" style="background-color:' + color + '">' +
+    '<img src="' + paisajes[n][1] + '" alt="' + paisajes[n][0] + '">' +
+    '</div>' +
+    '<h3>' + paisajes[n][0] + '</h3>' +
+    '<div class="card-acciones">' +
+    '<button type="button" class="btn-cambiar">Cambiar</button>' +
+    '<button type="button" class="btn-borrar peligro">Borrar</button>' +
+    '</div>';
   lista.appendChild(card);
-  fadeIn(card, 300);
-  actualizarContador();
+  aparecer(card);
+  contar();
 }
 
 function resetear() {
-  inputColor.value = COLOR_INICIAL;
-  aplicarTema(COLOR_INICIAL);
+  inputColor.value = colorInicial;
+  cambiarTema(colorInicial);
   lista.innerHTML = "";
-  INICIAL.forEach(function (i) { anadir(i, COLOR_INICIAL); });
+  for (var i = 0; i < 5; i++) {
+    nuevoElemento(i, colorInicial);
+  }
 }
 
 document.getElementById("btnColor").addEventListener("click", function () {
-  const color = inputColor.value;
-  document.querySelectorAll(".card-img").forEach(function (f) {
-    f.style.backgroundColor = color;
-  });
-  aplicarTema(color);
+  var color = inputColor.value;
+  var fondos = document.querySelectorAll(".card-img");
+  for (var i = 0; i < fondos.length; i++) {
+    fondos[i].style.backgroundColor = color;
+  }
+  cambiarTema(color);
 });
 
 document.getElementById("btnAnadir").addEventListener("click", function () {
-  anadir(azar(-1), inputColor.value);
+  nuevoElemento(numAleatorio(-1), inputColor.value);
 });
 
 document.getElementById("btnReset").addEventListener("click", resetear);
 
 lista.addEventListener("click", function (e) {
-  const card = e.target.closest(".card");
+  var card = e.target.closest(".card");
   if (!card) return;
 
   if (e.target.classList.contains("btn-cambiar")) {
-    const i = azar(Number(card.dataset.i));
-    const img = card.querySelector("img");
-    card.dataset.i = i;
-    card.querySelector("h3").textContent = PAISAJES[i].nombre;
-    fadeOut(img, 150, function () {
-      img.src = PAISAJES[i].src;
-      img.alt = PAISAJES[i].nombre;
-      fadeIn(img, 150);
-    });
+    var n = numAleatorio(Number(card.dataset.n));
+    var img = card.querySelector("img");
+    card.dataset.n = n;
+    card.querySelector("h3").textContent = paisajes[n][0];
+    img.src = paisajes[n][1];
+    img.alt = paisajes[n][0];
+    aparecer(img);
   }
 
   if (e.target.classList.contains("btn-borrar")) {
-    fadeOut(card, 250, function () {
+    card.style.transition = "opacity 0.25s";
+    card.style.opacity = 0;
+    setTimeout(function () {
       card.remove();
-      actualizarContador();
-    });
+      contar();
+    }, 250);
   }
 });
 

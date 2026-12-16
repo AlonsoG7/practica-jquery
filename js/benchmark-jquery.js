@@ -1,73 +1,70 @@
-$(function () {
-  let estado = "inicial";
-  let inicio = 0;
-  let temporizador = null;
-  const tiempos = [];
+var estado = "inicio";
+var tiempoInicio;
+var espera;
+var tiempos = [];
 
-  function pintar(clase, icono, titulo, texto) {
-    $("#zona").attr("class", "zona " + clase);
-    $("#icono").text(icono);
-    $("#titulo").text(titulo);
-    $("#texto").text(texto);
-    $("#empezar").toggle(clase === "inicial");
+function mostrar(clase, icono, titulo, texto) {
+  $("#zona").removeClass().addClass("zona " + clase);
+  $("#icono").text(icono);
+  $("#titulo").text(titulo);
+  $("#texto").text(texto);
+  if (clase == "inicial") {
+    $("#empezar").show();
+  } else {
+    $("#empezar").hide();
   }
+}
 
-  function esperar() {
-    estado = "espera";
-    pintar("espera", "…", "Espera al rojo", "Pulsa cuando la pantalla se ponga roja.");
-    const ms = 1500 + Math.random() * 3500;
-    temporizador = setTimeout(function () {
-      estado = "rojo";
-      pintar("rojo", "⚡", "¡PULSA!", "");
-      inicio = performance.now();
-    }, ms);
+function empezarEspera() {
+  estado = "esperando";
+  mostrar("espera", "…", "Espera al rojo", "Pulsa cuando la pantalla se ponga roja.");
+  var segundos = Math.random() * 3500 + 1500;
+  espera = setTimeout(function () {
+    estado = "rojo";
+    mostrar("rojo", "⚡", "¡PULSA!", "");
+    tiempoInicio = Date.now();
+  }, segundos);
+}
+
+function actualizarDatos() {
+  var suma = 0;
+  var mejor = tiempos[0];
+  for (var i = 0; i < tiempos.length; i++) {
+    suma += tiempos[i];
+    if (tiempos[i] < mejor) mejor = tiempos[i];
   }
+  $("#ultimo").text(tiempos[tiempos.length - 1] + " ms");
+  $("#mejor").text(mejor + " ms");
+  $("#media").text(Math.round(suma / tiempos.length) + " ms");
+  $("#intentos").text(tiempos.length);
+  $("#historial").prepend("<li>" + tiempos[tiempos.length - 1] + " ms</li>");
+}
 
-  function actualizarResultados() {
-    const ultimo = tiempos[tiempos.length - 1];
-    const mejor = Math.min.apply(null, tiempos);
-    const media = Math.round(tiempos.reduce(function (a, b) { return a + b; }, 0) / tiempos.length);
-    $("#ultimo").text(ultimo + " ms");
-    $("#mejor").text(mejor + " ms");
-    $("#media").text(media + " ms");
-    $("#intentos").text(tiempos.length);
-    const $historial = $("#historial").empty();
-    $.each(tiempos.slice(-10).reverse(), function (_, t) {
-      $("<li>").text(t + " ms").appendTo($historial);
-    });
+function clic() {
+  if (estado == "inicio" || estado == "fin" || estado == "fallo") {
+    empezarEspera();
+  } else if (estado == "esperando") {
+    clearTimeout(espera);
+    estado = "fallo";
+    mostrar("fallo", "✖", "¡Demasiado pronto!", "Pulsa para intentarlo de nuevo.");
+  } else if (estado == "rojo") {
+    var ms = Date.now() - tiempoInicio;
+    tiempos.push(ms);
+    estado = "fin";
+    mostrar("final", "⏱", ms + " ms", "Pulsa para volver a intentarlo.");
+    actualizarDatos();
   }
+}
 
-  function pulsar() {
-    switch (estado) {
-      case "inicial":
-      case "final":
-      case "fallo":
-        esperar();
-        break;
-      case "espera":
-        clearTimeout(temporizador);
-        estado = "fallo";
-        pintar("fallo", "✖", "¡Demasiado pronto!", "Pulsa para intentarlo de nuevo.");
-        break;
-      case "rojo":
-        const ms = Math.round(performance.now() - inicio);
-        tiempos.push(ms);
-        estado = "final";
-        pintar("final", "⏱", ms + " ms", "Pulsa para volver a intentarlo.");
-        actualizarResultados();
-        break;
-    }
-  }
-
-  $("#zona").on("pointerdown", function (e) {
-    e.preventDefault();
-    pulsar();
+$(document).ready(function () {
+  $("#zona").mousedown(function () {
+    clic();
   });
 
-  $(document).on("keydown", function (e) {
-    if (e.code === "Space" || e.code === "Enter") {
+  $(document).keydown(function (e) {
+    if (e.key == " ") {
       e.preventDefault();
-      pulsar();
+      clic();
     }
   });
 });
