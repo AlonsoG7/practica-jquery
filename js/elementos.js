@@ -1,13 +1,13 @@
-// ===== Zoo de colores (versión JavaScript puro) =====
-const ANIMALES = [
-  { nombre: "Gato", src: "img/gato.svg" },
-  { nombre: "Perro", src: "img/perro.svg" },
-  { nombre: "Zorro", src: "img/zorro.svg" },
-  { nombre: "Panda", src: "img/panda.svg" },
-  { nombre: "Koala", src: "img/koala.svg" },
-  { nombre: "León", src: "img/leon.svg" },
-  { nombre: "Rana", src: "img/rana.svg" },
-  { nombre: "Pingüino", src: "img/pinguino.svg" }
+// ===== Paisajes de colores (versión JavaScript puro) =====
+const PAISAJES = [
+  { nombre: "Montaña", src: "img/montana.svg" },
+  { nombre: "Volcán", src: "img/volcan.svg" },
+  { nombre: "Isla", src: "img/isla.svg" },
+  { nombre: "Monte Fuji", src: "img/fuji.svg" },
+  { nombre: "Bosque", src: "img/bosque.svg" },
+  { nombre: "Mar", src: "img/mar.svg" },
+  { nombre: "Desierto", src: "img/desierto.svg" },
+  { nombre: "Camping", src: "img/camping.svg" }
 ];
 const INICIAL = [0, 1, 2, 3, 4];
 const COLOR_INICIAL = "#3b82c4";
@@ -45,7 +45,7 @@ function aplicarTema(hex) {
 function azar(excepto) {
   let i;
   do {
-    i = Math.floor(Math.random() * ANIMALES.length);
+    i = Math.floor(Math.random() * PAISAJES.length);
   } while (i === excepto);
   return i;
 }
@@ -71,7 +71,7 @@ function fadeOut(el, ms, fin) {
 }
 
 function crearElemento(i, color) {
-  const animal = ANIMALES[i];
+  const animal = PAISAJES[i];
   const card = document.createElement("article");
   card.className = "card";
   card.dataset.i = i;
@@ -141,10 +141,10 @@ lista.addEventListener("click", function (e) {
     const i = azar(Number(card.dataset.i));
     const img = card.querySelector("img");
     card.dataset.i = i;
-    card.querySelector("h3").textContent = ANIMALES[i].nombre;
+    card.querySelector("h3").textContent = PAISAJES[i].nombre;
     fadeOut(img, 150, function () {
-      img.src = ANIMALES[i].src;
-      img.alt = ANIMALES[i].nombre;
+      img.src = PAISAJES[i].src;
+      img.alt = PAISAJES[i].nombre;
       fadeIn(img, 150);
     });
   }

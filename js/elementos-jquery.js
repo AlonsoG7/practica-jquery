@@ -1,13 +1,13 @@
-// ===== Zoo de colores (versión jQuery) =====
-const ANIMALES = [
-  { nombre: "Gato", src: "img/gato.svg" },
-  { nombre: "Perro", src: "img/perro.svg" },
-  { nombre: "Zorro", src: "img/zorro.svg" },
-  { nombre: "Panda", src: "img/panda.svg" },
-  { nombre: "Koala", src: "img/koala.svg" },
-  { nombre: "León", src: "img/leon.svg" },
-  { nombre: "Rana", src: "img/rana.svg" },
-  { nombre: "Pingüino", src: "img/pinguino.svg" }
+// ===== Paisajes de colores (versión jQuery) =====
+const PAISAJES = [
+  { nombre: "Montaña", src: "img/montana.svg" },
+  { nombre: "Volcán", src: "img/volcan.svg" },
+  { nombre: "Isla", src: "img/isla.svg" },
+  { nombre: "Monte Fuji", src: "img/fuji.svg" },
+  { nombre: "Bosque", src: "img/bosque.svg" },
+  { nombre: "Mar", src: "img/mar.svg" },
+  { nombre: "Desierto", src: "img/desierto.svg" },
+  { nombre: "Camping", src: "img/camping.svg" }
 ];
 const INICIAL = [0, 1, 2, 3, 4];
 const COLOR_INICIAL = "#3b82c4";
@@ -42,7 +42,7 @@ function aplicarTema(hex) {
 function azar(excepto) {
   let i;
   do {
-    i = Math.floor(Math.random() * ANIMALES.length);
+    i = Math.floor(Math.random() * PAISAJES.length);
   } while (i === excepto);
   return i;
 }
@@ -54,7 +54,7 @@ function actualizarContador() {
 }
 
 function crearElemento(i, color) {
-  const animal = ANIMALES[i];
+  const animal = PAISAJES[i];
   const $card = $('<article class="card">').attr("data-i", i);
   const $fig = $('<div class="card-img">').css("background-color", color);
   $("<img>").attr({ src: animal.src, alt: animal.nombre }).appendTo($fig);
@@ -98,9 +98,9 @@ $(function () {
     const $card = $(this).closest(".card");
     const i = azar(Number($card.attr("data-i")));
     $card.attr("data-i", i);
-    $card.find("h3").text(ANIMALES[i].nombre);
+    $card.find("h3").text(PAISAJES[i].nombre);
     $card.find("img").fadeOut(150, function () {
-      $(this).attr({ src: ANIMALES[i].src, alt: ANIMALES[i].nombre }).fadeIn(150);
+      $(this).attr({ src: PAISAJES[i].src, alt: PAISAJES[i].nombre }).fadeIn(150);
     });
   });
 
