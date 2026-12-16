@@ -129,13 +129,33 @@ input[type="color"] {
   transition: transform 0.2s, box-shadow 0.2s;
 }
 .card:hover { transform: translateY(-4px); box-shadow: 0 12px 24px hsl(var(--h) 50% 3% / 0.6); }
+.card:hover { border-color: var(--acento); }
 .card-img {
-  height: 170px;
-  padding: 12px;
+  height: 180px;
+  position: relative;
+  overflow: hidden;
   transition: background-color 0.4s;
 }
-.card-img img { width: 100%; height: 100%; object-fit: cover; border-radius: 10px; display: block; }
-.card h3 { margin: 0.7rem 1rem 0.2rem; font-size: 1.05rem; }
+.card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  mix-blend-mode: luminosity;
+  opacity: 0.9;
+  transition: transform 0.4s, opacity 0.3s;
+}
+.card:hover .card-img img {
+  mix-blend-mode: normal;
+  opacity: 1;
+  transform: scale(1.06);
+}
+.card h3 {
+  margin: 0;
+  padding: 0.7rem 1rem 0.2rem;
+  font-size: 1.05rem;
+  border-top: 3px solid var(--acento);
+}
 .card-acciones { display: flex; gap: 0.5rem; padding: 0.7rem 1rem 1rem; }
 .card-acciones button { flex: 1; padding: 0.45rem; font-size: 0.9rem; }
 .vacio { color: var(--suave); text-align: center; padding: 2rem; display: none; }
