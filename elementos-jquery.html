@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zoo de colores · jQuery</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="cabecera">
+    <h1>🐾 Zoo de <span>colores</span> <span class="etiqueta">jQuery</span></h1>
+    <a class="boton" href="index.html">← Inicio</a>
+  </header>
+
+  <main>
+    <section class="panel">
+      <h2>Formulario</h2>
+      <form class="formulario" id="formulario" onsubmit="return false">
+        <label class="selector-color" for="color">
+          Selecciona un color:
+          <input type="color" id="color" value="#3b82c4">
+        </label>
+        <button type="button" id="btnColor" class="primario">Cambiar color de fondo</button>
+        <button type="button" id="btnAnadir">Añadir más elementos</button>
+        <button type="button" id="btnReset" class="peligro">Resetear</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="titulo-lista">
+        <h2>Elementos</h2>
+        <span class="contador"><span id="contador">0</span> animales</span>
+      </div>
+      <div class="lista" id="lista"></div>
+      <p class="vacio" id="vacio">No quedan animales. Añade alguno 🙂</p>
+    </section>
+  </main>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/elementos-jquery.js"></script>
+</body>
+</html>

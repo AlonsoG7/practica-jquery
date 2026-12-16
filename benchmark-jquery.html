@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Human Benchmark · jQuery</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="cabecera">
+    <h1>⚡ HUMAN <span>BENCHMARK</span> <span class="etiqueta">jQuery</span></h1>
+    <a class="boton" href="index.html">← Inicio</a>
+  </header>
+
+  <section class="zona inicial" id="zona" tabindex="0" aria-live="polite">
+    <div class="icono" id="icono">⚡</div>
+    <h2 id="titulo">Tiempo de reacción</h2>
+    <p id="texto">Cuando la pantalla se ponga roja, pulsa lo antes posible.</p>
+    <button type="button" class="empezar" id="empezar">Empezar</button>
+  </section>
+
+  <main>
+    <section class="panel">
+      <h2>Tus resultados</h2>
+      <div class="estadisticas">
+        <div class="dato"><strong id="ultimo">-</strong><span>Último</span></div>
+        <div class="dato"><strong id="mejor">-</strong><span>Mejor</span></div>
+        <div class="dato"><strong id="media">-</strong><span>Media</span></div>
+        <div class="dato"><strong id="intentos">0</strong><span>Intentos</span></div>
+      </div>
+      <ul class="historial" id="historial"></ul>
+    </section>
+  </main>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/benchmark-jquery.js"></script>
+</body>
+</html>
