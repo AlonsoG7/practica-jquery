@@ -1,12 +1,12 @@
 var paisajes = [
-  ["Montaña", "img/montana.svg"],
-  ["Volcán", "img/volcan.svg"],
-  ["Isla", "img/isla.svg"],
-  ["Monte Fuji", "img/fuji.svg"],
-  ["Bosque", "img/bosque.svg"],
-  ["Mar", "img/mar.svg"],
-  ["Desierto", "img/desierto.svg"],
-  ["Camping", "img/camping.svg"]
+  ["Montaña", "img/montana.jpg"],
+  ["Volcán", "img/volcan.jpg"],
+  ["Isla", "img/isla.jpg"],
+  ["Monte Fuji", "img/fuji.jpg"],
+  ["Bosque", "img/bosque.jpg"],
+  ["Mar", "img/mar.jpg"],
+  ["Desierto", "img/desierto.jpg"],
+  ["Lago", "img/lago.jpg"]
 ];
 var colorInicial = "#3b82c4";
 var lista = document.getElementById("lista");
