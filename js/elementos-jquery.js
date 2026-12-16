@@ -54,11 +54,11 @@ function actualizarContador() {
 }
 
 function crearElemento(i, color) {
-  const animal = PAISAJES[i];
+  const paisaje = PAISAJES[i];
   const $card = $('<article class="card">').attr("data-i", i);
   const $fig = $('<div class="card-img">').css("background-color", color);
-  $("<img>").attr({ src: animal.src, alt: animal.nombre }).appendTo($fig);
-  const $nombre = $("<h3>").text(animal.nombre);
+  $("<img>").attr({ src: paisaje.src, alt: paisaje.nombre }).appendTo($fig);
+  const $nombre = $("<h3>").text(paisaje.nombre);
   const $acciones = $('<div class="card-acciones">');
   $('<button type="button" class="btn-cambiar">').text("Cambiar").appendTo($acciones);
   $('<button type="button" class="btn-borrar peligro">').text("Borrar").appendTo($acciones);

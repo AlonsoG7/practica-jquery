@@ -71,7 +71,7 @@ function fadeOut(el, ms, fin) {
 }
 
 function crearElemento(i, color) {
-  const animal = PAISAJES[i];
+  const paisaje = PAISAJES[i];
   const card = document.createElement("article");
   card.className = "card";
   card.dataset.i = i;
@@ -80,12 +80,12 @@ function crearElemento(i, color) {
   fig.className = "card-img";
   fig.style.backgroundColor = color;
   const img = document.createElement("img");
-  img.src = animal.src;
-  img.alt = animal.nombre;
+  img.src = paisaje.src;
+  img.alt = paisaje.nombre;
   fig.appendChild(img);
 
   const nombre = document.createElement("h3");
-  nombre.textContent = animal.nombre;
+  nombre.textContent = paisaje.nombre;
 
   const acciones = document.createElement("div");
   acciones.className = "card-acciones";
